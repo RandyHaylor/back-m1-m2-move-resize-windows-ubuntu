@@ -1,0 +1,20 @@
+[Unit]
+Description=Mouse back-hold -> Super modifier with right->middle remap (one-handed window move/resize)
+After=systemd-udev-settle.service
+Wants=systemd-udev-settle.service
+
+[Service]
+Type=simple
+User=mouseremap
+SupplementaryGroups=input
+ExecStart=/usr/bin/python3 /usr/local/lib/mouse-back-hold-super-remap/mouse_back_hold_super_remap.py
+Restart=on-failure
+RestartSec=2
+# Hardening: this service only needs the input subsystem and uinput.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
